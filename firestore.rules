@@ -1,0 +1,121 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+        'uid',
+        'playerName',
+        'score',
+        'level',
+        'maxCombo',
+        'specialFoodsEaten',
+        'difficulty',
+        'skinId',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid',
+        'playerName',
+        'score',
+        'level',
+        'maxCombo',
+        'specialFoodsEaten',
+        'difficulty',
+        'skinId',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.uid is string &&
+      isValidId(data.uid) &&
+      data.uid == request.auth.uid &&
+      data.playerName is string &&
+      data.playerName.size() >= 1 &&
+      data.playerName.size() <= 24 &&
+      data.score is int &&
+      data.score >= 0 &&
+      data.score <= 1000000 &&
+      data.level is int &&
+      data.level >= 1 &&
+      data.level <= 1000 &&
+      data.maxCombo is int &&
+      data.maxCombo >= 1 &&
+      data.maxCombo <= 100 &&
+      data.specialFoodsEaten is int &&
+      data.specialFoodsEaten >= 0 &&
+      data.specialFoodsEaten <= 10000 &&
+      data.difficulty is string &&
+      data.difficulty.size() >= 4 &&
+      data.difficulty.size() <= 10 &&
+      data.difficulty in ['EASY', 'NORMAL', 'HARD', 'EXPERT'] &&
+      data.skinId is string &&
+      data.skinId.size() >= 1 &&
+      data.skinId.size() <= 40 &&
+      data.skinId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // Global Leaderboard Collection (Public Non-PII Arcade Scores)
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if resource.data.score >= 0;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        userId == request.auth.uid &&
+        isValidLeaderboardEntry(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        userId == request.auth.uid &&
+        isValidLeaderboardEntry(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().score >= existing().score &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerName',
+          'score',
+          'level',
+          'maxCombo',
+          'specialFoodsEaten',
+          'difficulty',
+          'skinId',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(userId) &&
+        userId == request.auth.uid;
+    }
+  }
+}

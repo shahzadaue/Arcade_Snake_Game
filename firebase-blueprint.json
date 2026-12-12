@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public arcade high score record for a player on the global leaderboard (strictly non-PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Public arcade display name or handle.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "score": {
+          "type": "integer",
+          "description": "Highest verified game score achieved by the player."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Highest level reached in that run."
+        },
+        "maxCombo": {
+          "type": "integer",
+          "description": "Highest combo multiplier streak achieved in that run."
+        },
+        "specialFoodsEaten": {
+          "type": "integer",
+          "description": "Number of timed special foods eaten in that run."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Game speed difficulty preset.",
+          "enum": ["EASY", "NORMAL", "HARD", "EXPERT"]
+        },
+        "skinId": {
+          "type": "string",
+          "description": "Equipped snake skin identifier.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the player's leaderboard record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "playerName",
+        "score",
+        "level",
+        "maxCombo",
+        "specialFoodsEaten",
+        "difficulty",
+        "skinId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Global leaderboard storing each player's personal best score keyed by their Firebase Auth UID."
+    }
+  }
+}

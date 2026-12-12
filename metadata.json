@@ -1,0 +1,6 @@
+{
+  "name": "Snake Game - Classic Arcade",
+  "description": "Arcade Snake game with special timed foods, power-ups, levels, obstacles, and unlockable snake skins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

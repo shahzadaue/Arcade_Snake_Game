@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+```
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<meta name="description"
+      content="Professional Snake Game with levels, coins, skins, obstacles and responsive controls.">
+
+<meta name="keywords"
+      content="snake game, online snake game, classic snake game, free snake game">
+
+<meta name="theme-color" content="#0b1220">
+
+<title>Snake Game - Classic Arcade</title>
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="css/style.css">
+```
+
+</head>
+
+<body>
+
+```
+<main class="game-page">
+
+    <!-- =========================
+         GAME HEADER
+    ========================== -->
+    <header class="game-header">
+
+        <div class="brand">
+            <h1>🐍 Snake Game</h1>
+            <p>Classic Arcade</p>
+        </div>
+
+        <div class="header-actions">
+
+            <button
+                id="soundBtn"
+                class="icon-btn"
+                type="button"
+                title="Toggle Sound">
+                🔊
+            </button>
+
+            <button
+                id="musicBtn"
+                class="icon-btn"
+                type="button"
+                title="Toggle Music">
+                🎵
+            </button>
+
+            <button
+                id="fullscreenBtn"
+                class="icon-btn"
+                type="button"
+                title="Fullscreen">
+                ⛶
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         GAME HUD
+    ========================== -->
+    <section class="hud">
+
+        <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="hud-item">
+            <span class="hud-label">High Score</span>
+            <strong id="highScore">0</strong>
+        </div>
+
+        <div class="hud-item">
+            <span class="hud-label">Coins</span>
+            <strong id="coins">0</strong>
+        </div>
+
+        <div class="hud-item">
+            <span class="hud-label">Level</span>
+            <strong id="level">1</strong>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME AREA
+    ========================== -->
+    <section class="game-wrapper">
+
+        <div class="canvas-container">
+
+            <canvas
+                id="game"
+                width="600"
+                height="600">
+                Your browser does not support HTML5 Canvas.
+            </canvas>
+
+
+            <!-- =========================
+                 START OVERLAY
+            ========================== -->
+            <div id="startOverlay" class="game-overlay">
+
+                <div class="overlay-box">
+
+                    <div class="overlay-icon">🐍</div>
+
+                    <h2>Snake Game</h2>
+
+                    <p>
+                        Eat food, collect coins and grow your snake.
+                    </p>
+
+                    <button
+                        id="startBtn"
+                        class="primary-btn"
+                        type="button">
+                        ▶ START PLAYING
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 GAME OVER OVERLAY
+            ========================== -->
+            <div
+                id="gameOverOverlay"
+                class="game-overlay hidden">
+
+                <div class="overlay-box">
+
+                    <div class="overlay-icon">💀</div>
+
+                    <h2>Game Over</h2>
+
+                    <p>
+                        Your Score:
+                        <strong id="finalScore">0</strong>
+                    </p>
+
+                    <p>
+                        High Score:
+                        <strong id="finalHighScore">0</strong>
+                    </p>
+
+                    <button
+                        id="playAgainBtn"
+                        class="primary-btn"
+                        type="button">
+                        🔄 PLAY AGAIN
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME CONTROLS
+    ========================== -->
+    <section class="game-controls">
+
+        <button
+            id="pauseBtn"
+            class="control-btn"
+            type="button">
+            ⏸ PAUSE
+        </button>
+
+        <button
+            id="restartBtn"
+            class="control-btn"
+            type="button">
+            🔄 RESTART
+        </button>
+
+        <button
+            id="skinsBtn"
+            class="control-btn"
+            type="button">
+            🎨 SKINS
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         SKINS PANEL
+    ========================== -->
+    <section
+        id="skinsPanel"
+        class="skins-panel hidden">
+
+        <div class="panel-header">
+
+            <h2>🐍 Snake Skins</h2>
+
+            <button
+                id="closeSkinsBtn"
+                class="close-btn"
+                type="button">
+                ✕
+            </button>
+
+        </div>
+
+        <div id="skinsContainer" class="skins-container">
+            <!-- Skin cards will be generated by shop.js -->
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MOBILE DIRECTION CONTROLS
+    ========================== -->
+    <section class="mobile-controls">
+
+        <div class="dpad">
+
+            <button
+                class="direction-btn up-btn"
+                data-direction="up"
+                type="button">
+                ▲
+            </button>
+
+            <div class="middle-controls">
+
+                <button
+                    class="direction-btn"
+                    data-direction="left"
+                    type="button">
+                    ◀
+                </button>
+
+                <button
+                    class="direction-btn"
+                    data-direction="down"
+                    type="button">
+                    ▼
+                </button>
+
+                <button
+                    class="direction-btn"
+                    data-direction="right"
+                    type="button">
+                    ▶
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ADVERTISEMENT PLACEHOLDER
+    ========================== -->
+    <section class="ad-container">
+
+        <div class="ad-placeholder">
+            <span>ADVERTISEMENT</span>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME INFORMATION
+    ========================== -->
+    <section class="game-info">
+
+        <h2>How to Play Snake Game</h2>
+
+        <p>
+            Control the snake and eat the food to increase your score.
+            Collect coins to unlock different snake skins.
+            Avoid hitting the walls, obstacles and your own body.
+        </p>
+
+        <h3>Controls</h3>
+
+        <ul>
+            <li>⬆️ Arrow Up / W — Move Up</li>
+            <li>⬇️ Arrow Down / S — Move Down</li>
+            <li>⬅️ Arrow Left / A — Move Left</li>
+            <li>➡️ Arrow Right / D — Move Right</li>
+            <li>Space / P — Pause Game</li>
+            <li>Mobile — Use the direction buttons or swipe</li>
+        </ul>
+
+    </section>
+
+
+    <!-- =========================
+         FAQ
+    ========================== -->
+    <section class="faq">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+            <summary>Is this Snake Game free?</summary>
+
+            <p>
+                Yes. This browser-based Snake Game can be played for free.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can I play on mobile?</summary>
+
+            <p>
+                Yes. The game includes mobile direction controls
+                and swipe controls.
+            </p>
+        </details>
+
+        <details>
+            <summary>Does the game save my high score?</summary>
+
+            <p>
+                Yes. Your high score, coins and unlocked skins
+                are saved in your browser.
+            </p>
+        </details>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="game-footer">
+
+        <p>
+            © 2026 Snake Game. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</main>
+
+
+<!-- =================================
+     JAVASCRIPT FILES
+================================== -->
+
+<!-- Storage -->
+<script src="js/storage.js"></script>
+
+<!-- Sound -->
+<script src="js/sound.js"></script>
+
+<!-- Skins / Shop -->
+<script src="js/shop.js"></script>
+
+<!-- Main Game Engine -->
+<script src="js/game.js"></script>
+
+<!-- Keyboard / Mobile / Swipe Controls -->
+<script src="js/controls.js"></script>
+```
+
+</body>
+</html>
